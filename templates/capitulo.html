@@ -223,13 +223,6 @@
                             <small>Ilustração e vídeo temporariamente suspensos nesta versão de revisão.</small>
                         </div>
                         {% else %}
-                        {% if quadro.revisao_critica %}
-                        <div class="gibi-review" style="background:#fff7ed;color:#431407;padding:2rem;min-height:180px;font-size:1.2rem;">
-                            <strong> Cena em revisão técnica — não aprovada </strong>
-                            <p>{{ quadro.revisao_critica.texto }}</p>
-                            <small>Ilustração e vídeo temporariamente suspensos nesta versão de revisão.</small>
-                        </div>
-                        {% else %}
                         <div class="gibi-media">
                         <img src="{{ img_bg }}" class="gibi-scene-img" alt="{{ first_quadro.texto or ('Quadro ilustrado de ' ~ capitulo.titulo) }}">
                         {% if first_quadro.video_quadro %}
@@ -255,6 +248,13 @@
                                 {% for quadro in row %}
                                     <div class="gibi-panel">
                                         {% set img_bg = '/static/cenas/capitulo_' ~ capitulo.id ~ '/' ~ quadro.cenario_quadro if quadro.cenario_quadro else '/static/ilustracoes/' ~ capitulo.cenario %}
+                        {% if quadro.revisao_critica %}
+                        <div class="gibi-review" style="background:#fff7ed;color:#431407;padding:2rem;min-height:180px;font-size:1.2rem;">
+                            <strong> Cena em revisão técnica — não aprovada </strong>
+                            <p>{{ quadro.revisao_critica.texto }}</p>
+                            <small>Ilustração e vídeo temporariamente suspensos nesta versão de revisão.</small>
+                        </div>
+                        {% else %}
                                         <div class="gibi-media">
                         <img src="{{ img_bg }}" class="gibi-scene-img inline-flex-img" alt="{{ quadro.texto or ('Quadro ilustrado de ' ~ capitulo.titulo) }}" onload="if(this.naturalHeight) this.closest('.gibi-panel').style.flex = (this.naturalWidth / this.naturalHeight) + ' 1 0';">
                         {% if quadro.video_quadro %}
