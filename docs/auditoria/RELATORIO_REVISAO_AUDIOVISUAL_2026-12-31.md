@@ -1,7 +1,7 @@
 # Relatório de revisão audiovisual e técnica — Guardiões da Saúde
 
 **Projeto de extensão UFPI / LASD — As Aventuras dos Guardiões da Saúde**  
-**Data:** 31/12/2026 · **Versão:** 1.0 (auditoria inicial após apresentação à coordenação)  
+**Data:** 31/12/2026 · **Versão:** 1.1 (auditoria visual dos 60 vídeos concluída)  
 **Base analisada:** `development`, commit `0a5e371a4f8563eea70a690bd4228e460b1df6e1`  
 **Branch de correções:** `fix/auditoria-visual-midias` (sem merge/deploy)  
 **Plano:** [Plano de execução](https://github.com/cleiltonrodriguesofc/gibi_project/blob/main/plano_projeto/plano_txt.txt); [constituição do projeto e cartilha](https://github.com/cleiltonrodriguesofc/gibi_project/tree/main/plano_projeto).
@@ -10,11 +10,10 @@
 
 A revisão solicitada pela coordenação antecede a expansão para os capítulos restantes. Avalia a consistência visual das ilustrações e dos vídeos, correspondência entre imagem, animação e mensagem, legibilidade, integridade dos personagens, continuidade, segurança pedagógica, interface e aderência ao plano. A recomendação é **não avançar na produção dos próximos capítulos nem publicar a revisão antes de resolver os itens P0/P1, obter validação técnico-pedagógica e realizar testes reais com usuários**.
 
-- Inventário completo de 60 PNG/JPEG e 60 MP4 nos capítulos disponíveis 1–8. Todas as 60 ilustrações foram examinadas visualmente. 48 dos 60 vídeos foram baixados e examinados por seis amostras distribuídas ao longo de cada clipe (aprox. 0%, 18%, 38%, 58%, 78%, 96%); também houve inspeção a 1 fps do C3.1. Isso é triagem visual temporal, **não** reprodução integral quadro a quadro ou avaliação completa de voz. A amostragem pode não capturar distorções breves.
-- Os 12 vídeos grandes de C1 (todos) e C2 (1, 2, 5, 8) não foram transferidos: o conector encerrou a comunicação. Não são considerados aprovados nem reprovados visualmente. As imagens correspondentes foram verificadas.
-- Todos os 48 vídeos acessíveis têm stream de áudio e resolução 1280×720; 47 têm ~10 s, 1 (C6.5) ~8 s. Presença de áudio não comprova diálogo, locutor, sincronização ou dicção corretos. A auditoria completa de áudio/lábios permanece pendente.
+- Inventário completo de 60 PNG/JPEG e 60 MP4 nos capítulos disponíveis 1–8. Todas as 60 ilustrações foram examinadas visualmente. Todos os 60 vídeos foram baixados, conferidos por tamanho e hash Git contra a árvore do repositório (assim como as 60 imagens), e examinados por seis amostras distribuídas ao longo de cada clipe (aprox. 0%, 18%, 38%, 58%, 78%, 96%); também houve inspeção a 1 fps do C3.1. Isso é triagem visual temporal, **não** reprodução integral quadro a quadro ou avaliação completa de voz. A amostragem pode não capturar distorções breves.
+- Todos os 60 vídeos contêm stream de áudio: 48 apresentam resolução 1280×720, oito 1168×768 e quatro 1072×848. 57 duram cerca de 10 s, C6.5 cerca de 8 s e C1.1/C2.2 cerca de 6 s. Os 12 arquivos maiores têm uma segunda stream de vídeo registrada pelo ffprobe; revisar necessidade na futura otimização. Presença de áudio não comprova diálogo, locutor, sincronização ou dicção corretos. A auditoria completa de áudio/lábios permanece pendente.
 - A análise é de qualidade visual e implementação, não substitui a avaliação clínica dos docentes da área de saúde. Não validar automaticamente um procedimento porque a animação é agradável.
-- Escala: **P0** = bloqueio pedagógico/segurança ou incoerência crítica; **P1** = regenerar/corrigir antes da próxima apresentação; **P2** = ajustes de legibilidade/continuidade, pode aproveitar após conferência; **P3** = sem problema importante evidente nas amostras, ainda sujeito a validação; **PV** = vídeo pendente de exame. Códigos Cx.y designam capítulo x, cena y.
+- Escala: **P0** = bloqueio pedagógico/segurança ou incoerência crítica; **P1** = regenerar/corrigir antes da próxima apresentação; **P2** = ajustes de legibilidade/continuidade, pode aproveitar após conferência; **P3** = sem problema importante evidente nas amostras, ainda sujeito a validação. Códigos Cx.y designam capítulo x, cena y.
 
 ## 2. Progresso em relação ao plano de execução
 
@@ -36,7 +35,7 @@ A revisão solicitada pela coordenação antecede a expansão para os capítulos
 
 | Código | Prioridade | Problema | Correção e critério de aceite |
 |---|---|---|---|
-| VIS-01 | P1 | `object-fit: fill` de vídeo de 16:9 sobre ilustrações em 3:2 e ~5:4: pessoas ficam achatadas ou alongadas. 51 de 60 imagens não são 16:9 (37 de 1536×1024, 14 de 1402×1122; 9 de 1402×788). | Usar `contain`, preservar proporção da imagem, aceitar barras neutras. Comparar lado a lado no celular e desktop; nunca recortar balões. |
+| VIS-01 | P1 | `object-fit: fill` força vídeos com proporção diferente da imagem de referência a ocupar todo o quadro: pessoas podem ficar achatadas ou alongadas. Dos 60 vídeos, 48 são 16:9. 51 de 60 imagens não são 16:9 (37 de 1536×1024, 14 de 1402×1122; 9 de 1402×788). | Usar `contain`, preservar proporção da imagem, aceitar barras neutras. Comparar lado a lado no celular e desktop; nunca recortar balões. |
 | VIS-02 | P1 | IA reinterpreta o quadro, faz cortes, duplica figuras, altera roupa e cenário, troca posição de objetos. | Regenerar a partir do quadro original com câmera fixa; contagem constante dos personagens, sem morph, sem entradas/saídas não previstas. |
 | VIS-03 | P1 | Texto de balões aparece/desaparece ou muda; placas viram texto sem sentido; algumas artes já vêm recortadas. | Texto fixo, revisado a partir do roteiro; preferir balões sobrepostos na pós-produção ou quadro imóvel legível. Não pedir ao gerador para reescrever texto. |
 | VIS-04 | P1 | Acidentes são reencenados com gestos, mudanças de gravidade, reação facial incompatível e risco de ensinar algo incorreto. | Cena estática pós-evento, movimentos de respiração/olhar apenas; procedimento em subquadros separados e aprovados por docente. |
@@ -56,33 +55,33 @@ A revisão solicitada pela coordenação antecede a expansão para os capítulos
 
 ## 4. Registro cena por cena
 
-Os horários são aproximados, relativos ao começo de cada vídeo. Para cada cena, consultar arquivo `static/cenas/capitulo_X/vid_cena_Y.mp4` e a imagem indicada no JSON `data/capitulos.json`. `PV` não é aprovação. Não foi emitido aceite final nem recomendação de publicação para nenhuma cena.
+Os horários são aproximados, relativos ao começo de cada vídeo. Para cada cena, consultar arquivo `static/cenas/capitulo_X/vid_cena_Y.mp4` e a imagem indicada no JSON `data/capitulos.json`. Não foi emitido aceite final nem recomendação de publicação para nenhuma cena.
 
-### Capítulo 1 — Bem-vindos à Vila Esperança! (8 imagens; 8 vídeos pendentes)
-
-| Cena | Prioridade / observação visual da imagem | Encaminhamento |
-|---|---|---|
-| 1.1 | PV; cenário de abertura agradável, cartão de texto relativamente pequeno. | Ajustar leitura mobile e auditar vídeo de abertura. |
-| 1.2 | PV; João e Caramelo correndo; posições dinâmicas. | Auditar passos, patas, chapéu, física, continuidade. |
-| 1.3 | P1/PV; painel UBS/SUS aparece durante apresentação da vila, subdividido, texto denso. | Reconciliar capítulo, personagem e roteiro; criar quadro correto se necessário. |
-| 1.4 | PV/P2; tropeço, rosto apreensivo e balões claros. | Não reencenar queda; confirmar mãos e proporção, movimento mínimo. |
-| 1.5 | PV/P2; Padre apresenta-se; composição boa. | Confirmar voz e continuidade da caminhada/bengala. |
-| 1.6 | PV/P2; ícones e muitos balões. | Verificar legibilidade, fixar texto e locutor. |
-| 1.7 | PV/P2; pose heroica e efeitos gráficos. | Verificar excesso de brilho/movimento e identidade. |
-| 1.8 | PV/P2; encerramento tipo capa, muitos elementos. | Conferir título, balões, leitura e transição final. |
-
-### Capítulo 2 — Onde Procurar Ajuda? (8 imagens; 4 vídeos vistos)
+### Capítulo 1 — Bem-vindos à Vila Esperança! (8 imagens e vídeos)
 
 | Cena | Prioridade / evidência | Encaminhamento |
 |---|---|---|
-| 2.1 | PV; feira, corrida e balões. | Inspecionar movimento e sequência. |
-| 2.2 | PV/P1; imagem de escorregão/queda, frutas espalhadas. | Validar vídeo sem acidente reencenado; posição do joelho e reação. |
-| 2.3 | P2; 0–9,6 s alterna planos e perde balões; João termina alegre apesar do ferimento. | Preservar ferimento, emoção e enquadramento; texto fixa. |
+| 1.1 | P2; abertura visualmente agradável, movimento panorâmico contínuo; narração visual desaparece após ~1,1 s e placa sai do enquadramento. | Preservar cartela de abertura por tempo suficiente; conferir leitura e voz. |
+| 1.2 | P1; cão tropeça/rola em ~3,8–5,8 s; pedra muda de contexto, cão muda de pose e aparência; placa fica fora do quadro. | Regenerar com corrida curta controlada ou somente movimento sutil; sem inventar acidente do Caramelo. |
+| 1.3 | P1; abre com quadrinho inteiro da UBS/SUS, aos ~3,8 s muda para Maria lendo um livro, ~7,8 s transição fantasma e ~9,6 s edifício moderno; incoerência com referência e apresentação. | Corrigir arte/roteiro do capítulo antes do vídeo; evitar dissolução que mistura personagens. |
+| 1.4 | P1; em ~3,8 s João se desequilibra novamente, ~5,8 s aparece inclinado quase horizontalmente, pés suspensos; balões surgem e somem. | Refazer como quadro pós-tropeço, pés apoiados e movimento contido; não recriar a queda. |
+| 1.5 | P2; elenco permanece reconhecível, mas balão desaparece após 1,8 s, personagens mudam posição. | Aproveitável visualmente após conferir fala e manter texto legível. |
+| 1.6 | P1; todos os balões e ícones educativos somem já em ~1,8 s, restando longa conversa sem informação visual. | Preservar o conteúdo didático ou sobreposição de texto estável; microgestos com câmera fixa. |
+| 1.7 | P1; faixas e redemoinhos grandes atravessam os rostos (~1,8 e 5,8 s), chapéu de João desaparece e balões piscam; título inferior fica parcialmente oculto. | Suavizar efeitos, manter chapéu e título; evitar movimento excessivo. |
+| 1.8 | P2; título e balões desaparecem aos ~1,8 s; zoom para trás até ~7,8 s; título volta sobre fundo desfocado em ~9,6 s. | Fixar título e mensagens em imagem legível; não interromper leitura; encerrar com quadro estável. |
+
+### Capítulo 2 — Onde Procurar Ajuda? (8 imagens e vídeos)
+
+| Cena | Prioridade / evidência | Encaminhamento |
+|---|---|---|
+| 2.1 | P2; João, Maria e o cão reconhecíveis; balões desaparecem em ~1,8 s e ~9,6 s câmera muda para barraca de rapadura, cortando Maria. | Manter composição inicial, movimento discreto e texto fixo. |
+| 2.2 | P1; recria queda de João, Caramelo rola junto e fica quase sob as pernas de João (~1,1–2,3 s); Maria muda de expressão; balões trocam de posição/tempo. | Refazer como cena pós-queda, cão distante e reação coerente; sem simular impacto. |
+| 2.3 | P2; 0–9,6 s alterna planos e perde balões; João termina alegre apesar do ferimento. | Preservar ferimento, emoção e enquadramento; texto fixo. |
 | 2.4 | P1; 0 s e ~9,6 s dois cães caramelos; ~5,8 s transição fantasma de Maria. | Regenerar com a imagem original, uma Maria, um Caramelo e um padre; câmera fixa. |
-| 2.5 | PV/P1; mapa e sinalização dense, aspecto 5:4. | Auditar vídeo, manter escrita UBS/UPA/Hospital e link de mapa fora do quadro. |
+| 2.5 | P2; estrutura do mapa e placas em geral preservadas, mas balões somem a ~1,8 s, Padre deixa de apontar e câmera se afasta, reduzindo legibilidade. | Preferir mapa/placas estáticos; manter escrita UBS/UPA/Hospital e link de mapa fora do quadro. |
 | 2.6 | P1; ~1,8–5,8 s infográfico perde/escreve palavras incorretas, enquadramento elimina partes. | Regenerar sem alterar letras; usar infográfico estático separado. |
 | 2.7 | P2/P1; cartões mudam e mostram conteúdo diferente entre 1,8 e 5,8 s. | Separar os três exemplos, fixar legendas e validar correspondência com quiz. |
-| 2.8 | PV; mapa e encerramento com texto pequeno. | Auditar vídeo, validar placa e legibilidade. |
+| 2.8 | P1; região de mapa e resumo inferior saem do enquadramento e desaparecem entre ~1,8–3,8 s; título desvanece ~7,8 s. | Usar mapa e resumo estáticos, não remover conteúdo educativo no vídeo final. |
 
 ### Capítulo 3 — O Mistério da Queimadura (9 imagens e vídeos)
 
@@ -161,9 +160,9 @@ Os horários são aproximados, relativos ao começo de cada vídeo. Para cada ce
 ## 5. Ordenação de correções
 
 **P0 — antes de qualquer apresentação a crianças:** 3.7, 4.2/4.6/4.7 (validar contexto animal), 5.4, 5.6, 5.7, 5.8, 6.5, 7.4, 8.3 e validação transversal de todos os conteúdos de saúde. Inclui também o acesso direto aos capítulos indisponíveis e os textos/clipes incompatíveis.  
-**P1 — maior impacto visual:** 1.3, 2.4, 2.6, 3.2, 3.4–3.6, 3.8, 4.2–4.4, 4.6–4.8, 5.2–5.3, 6.2–6.4, 6.6–6.7, 7.1–7.2, 8.1.  
+**P1 — maior impacto visual:** 1.2–1.4, 1.6–1.7, 2.2, 2.4, 2.6, 2.8, 3.2, 3.4–3.6, 3.8, 4.2–4.4, 4.6–4.8, 5.2–5.3, 6.2–6.4, 6.6–6.7, 7.1–7.2, 8.1.  
 **P2/P3:** conferir restantes, melhorar legibilidade/continuidade e aplicar padrão de encerramento.  
-**Pendência prioritária:** baixar e revisar integralmente os 12 vídeos grandes C1.1–C1.8 e C2.1, C2.2, C2.5, C2.8, e escutar os 60 vídeos com seus respectivos roteiros. Nenhum processo pode converter PV em aprovado sem evidência.
+**Pendência prioritária:** reproduzir integralmente os 60 vídeos, escutar falas e conferir com os respectivos roteiros, além de validar cada procedimento de saúde. A triagem visual por amostras está concluída, mas ainda não é aceite audiovisual definitivo.
 
 ## 6. Processo para produzir substituições
 
@@ -194,7 +193,7 @@ Prompt de animação submetido:
 ## 8. Checklist formal para aprovação da coordenação
 
 - [ ] Cada capítulo tem storyboard aprovado com roteiro, falas, personagem e fonte de saúde.
-- [ ] Todos os 60 vídeos vistos integralmente, incluindo os 12 de transferência pendente; registro de áudio e imagem; todas as mídias novas avaliadas.
+- [ ] Todos os 60 vídeos vistos integralmente, com escuta e reprodução contínua; registro de áudio e imagem; todas as mídias novas avaliadas.
 - [ ] Zero duplicações, mudança espontânea de figurino, morph ou deformação anatômica, troca de ferimento e texto ilegível/errado.
 - [ ] Ações de risco e procedimentos têm revisão técnico-pedagógica, incluindo cenário pós-acidente e chamada de adulto/serviço competente.
 - [ ] Testes com leitor de tela, teclado, toque, pausar/prosseguir, contraste, ampliação de texto, celular/tablet/desktop, navegador Safari/Chrome.
