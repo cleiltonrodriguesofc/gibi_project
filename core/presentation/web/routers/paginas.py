@@ -35,7 +35,11 @@ async def capitulo(request: Request, id: int):
     capitulo = next((c for c in capitulos if c["id"] == id), None)
     if not capitulo:
         raise HTTPException(status_code=404, detail="Capítulo não encontrado")
-    return templates.TemplateResponse("capitulo.html", {"request": request, "capitulo": capitulo})
+    animacao = capitulo.get("animacao") or ""
+    animacao_disponivel = bool(animacao) and os.path.isfile(os.path.join("static", "animations", animacao))
+    return templates.TemplateResponse("capitulo.html", {
+        "request": request, "capitulo": capitulo, "animacao_disponivel": animacao_disponivel,
+    })
 
 
 @router.get("/mapa", response_class=HTMLResponse)
