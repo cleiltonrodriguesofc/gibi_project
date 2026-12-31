@@ -196,7 +196,12 @@
         "cenario_quadro": "cen_7.png",
         "video_quadro": "vid_cena_7.mp4",
         "personagem": "",
-        "texto": ""
+        "texto": "",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Não coloque gelo, pasta de dente ou receitas caseiras na queimadura. Chame um adulto.",
+          "video_original": "vid_cena_7.mp4"
+        }
       },
       {
         "imagem": "",
@@ -237,7 +242,12 @@
         "cenario_quadro": "cen_2.png",
         "video_quadro": "vid_cena_2.mp4",
         "personagem": "Maria",
-        "texto": "João... faca não é brinquedo. Olha, acho que o Caramelo fez um corte na pata."
+        "texto": "João... faca não é brinquedo. Olha, acho que o Caramelo fez um corte na pata.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Caramelo machucou a pata. Vamos chamar um adulto para ajudar.",
+          "video_original": "vid_cena_2.mp4"
+        }
       },
       {
         "imagem": "",
@@ -265,14 +275,24 @@
         "cenario_quadro": "cen_6.png",
         "video_quadro": "vid_cena_6.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Primeiro limpamos o ferimento com água limpa e sabão para evitar infecções."
+        "texto": "Primeiro limpamos o ferimento com água limpa e sabão para evitar infecções.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Caramelo precisa de cuidados próprios para animais. Vamos pedir orientação veterinária.",
+          "video_original": "vid_cena_6.mp4"
+        }
       },
       {
         "imagem": "",
         "cenario_quadro": "cen_7.png",
         "video_quadro": "vid_cena_7.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Agora colocamos a gaze e a faixa. Lembrem-se: cortes profundos precisam de avaliação médica."
+        "texto": "Agora colocamos a gaze e a faixa. Lembrem-se: cortes profundos precisam de avaliação médica.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Um adulto deve procurar atendimento veterinário para Caramelo.",
+          "video_original": "vid_cena_7.mp4"
+        }
       },
       {
         "imagem": "",
@@ -326,7 +346,12 @@
         "cenario_quadro": "cen_4.png",
         "video_quadro": "vid_cena_4.mp4",
         "personagem": "Maria",
-        "texto": "Calma, pessoal! Precisamos fazer do jeito certo. Não dêem água agora!"
+        "texto": "Calma, pessoal! Precisamos fazer do jeito certo. Não dêem água agora!",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Chamem um adulto! Não ofereçam água nem coloquem objetos na boca de João.",
+          "video_original": "vid_cena_4.mp4"
+        }
       },
       {
         "imagem": "",
@@ -340,21 +365,36 @@
         "cenario_quadro": "cen_6.png",
         "video_quadro": "vid_cena_6.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Enquanto ele consegue tossir, incentive a tosse. Não ofereça água e não coloque nada na boca."
+        "texto": "Enquanto ele consegue tossir, incentive a tosse. Não ofereça água e não coloque nada na boca.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Se João consegue tossir com força, incentive a tosse e observe com atenção.",
+          "video_original": "vid_cena_6.mp4"
+        }
       },
       {
         "imagem": "",
         "cenario_quadro": "cen_7.png",
         "video_quadro": "vid_cena_7.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Ele parou de tossir. Maria, fique atrás dele e faça compressões rápidas para dentro e para cima."
+        "texto": "Ele parou de tossir. Maria, fique atrás dele e faça compressões rápidas para dentro e para cima.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "João não consegue respirar ou tossir com força. Chamem um adulto e liguem para o SAMU, 192, imediatamente. Sigam as orientações do atendimento.",
+          "video_original": "vid_cena_7.mp4"
+        }
       },
       {
         "imagem": "",
         "cenario_quadro": "cen_8.png",
         "video_quadro": "vid_cena_8.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Muito bem. Mesmo melhorando, é bom procurar o posto de saúde. Se não melhorasse, ligaríamos para o SAMU (192)."
+        "texto": "Muito bem. Mesmo melhorando, é bom procurar o posto de saúde. Se não melhorasse, ligaríamos para o SAMU (192).",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Mesmo após melhorar, João precisa de avaliação de saúde.",
+          "video_original": "vid_cena_8.mp4"
+        }
       },
       {
         "imagem": "",
@@ -410,7 +450,12 @@
         "cenario_quadro": "cen_5.png",
         "video_quadro": "vid_cena_5.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Mordida pequena também precisa de cuidado. O primeiro passo é lavar bem!"
+        "texto": "Mordida pequena também precisa de cuidado. O primeiro passo é lavar bem!",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Vamos ficar longe do cachorro, chamar um adulto e cuidar da mordida.",
+          "video_original": "vid_cena_5.mp4"
+        }
       },
       {
         "imagem": "",
@@ -479,7 +524,12 @@
         "cenario_quadro": "cen_4.png",
         "video_quadro": "vid_cena_4.mp4",
         "personagem": "Maria",
-        "texto": "Calma! Não aperta. Primeiro a gente raspa o ferrão sem espremer, depois lava com água e sabão e coloca compressa fria."
+        "texto": "Calma! Não aperta. Primeiro a gente raspa o ferrão sem espremer, depois lava com água e sabão e coloca compressa fria.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Longe das abelhas, chame um adulto. Retire rapidamente o ferrão, se presente, lave o local e use compressa fria.",
+          "video_original": "vid_cena_4.mp4"
+        }
       },
       {
         "imagem": "",
@@ -520,7 +570,12 @@
         "cenario_quadro": "cen_3.png",
         "video_quadro": "vid_cena_3.mp4",
         "personagem": "Padre Cícero",
-        "texto": "Eles não deixam ferrão preso! A primeira coisa é se afastar, lavar com água e sabão e fazer compressa fria."
+        "texto": "Eles não deixam ferrão preso! A primeira coisa é se afastar, lavar com água e sabão e fazer compressa fria.",
+        "revisao_critica": {
+          "status": "pendente_validacao",
+          "texto": "Afaste-se do ninho, chame um adulto, lave o local e use compressa fria. Se houver falta de ar ou reação grave, ligue 192.",
+          "video_original": "vid_cena_3.mp4"
+        }
       }
     ]
   },
